@@ -1,3 +1,14 @@
+import os
+
+from dotenv import load_dotenv
+from langchain_postgres import PGVector
+
+from providers import get_collection_name, get_embeddings, get_llm
+
+load_dotenv()
+
+DATABASE_URL = os.getenv("DATABASE_URL")
+
 PROMPT_TEMPLATE = """
 CONTEXTO:
 {contexto}
@@ -25,5 +36,27 @@ PERGUNTA DO USUÁRIO:
 RESPONDA A "PERGUNTA DO USUÁRIO"
 """
 
+
 def search_prompt(question=None):
-    pass
+    if not DATABASE_URL:
+        raise RuntimeError("DATABASE_URL não configurada.")
+
+    vectorstore = PGVector(
+        embeddings=get_embeddings(),
+        collection_name=get_collection_name(),
+        connection=DATABASE_URL,
+        use_jsonb=True,
+    )
+    llm = get_llm()
+
+    def chain(user_question):
+        results = vectorstore.similarity_search_with_score(user_question, k=10)
+        contexto = "\n\n".join(doc.page_content for doc, _score in results)
+        prompt = PROMPT_TEMPLATE.format(contexto=contexto, pergunta=user_question)
+        response = llm.invoke(prompt)
+        return response.content
+
+    if question is not None:
+        return chain(question)
+
+    return chain
