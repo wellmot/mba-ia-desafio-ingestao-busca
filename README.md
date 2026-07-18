@@ -45,11 +45,11 @@ Variáveis principais:
 | `EMBEDDING_PROVIDER` | `openai` ou `gemini` — provider usado para gerar embeddings |
 | `LLM_PROVIDER` | `openai` ou `gemini` — provider usado para responder às perguntas |
 | `OPENAI_API_KEY` | Chave de API da OpenAI (obrigatória se algum provider estiver como `openai`) |
-| `OPENAI_EMBEDDING_MODEL` | Default `text-embedding-3-small` |
-| `OPENAI_LLM_MODEL` | Default `gpt-5-nano` |
+| `OPENAI_EMBEDDING_MODEL` | Modelo de embeddings da OpenAI (obrigatória; o `.env.example` já vem com `text-embedding-3-small`) |
+| `OPENAI_LLM_MODEL` | Modelo de LLM da OpenAI (obrigatória; o `.env.example` já vem com `gpt-5-nano`) |
 | `GOOGLE_API_KEY` | Chave de API do Google (obrigatória se algum provider estiver como `gemini`) |
-| `GOOGLE_EMBEDDING_MODEL` | Default `models/embedding-001` |
-| `GOOGLE_LLM_MODEL` | Default `gemini-2.5-flash-lite` |
+| `GOOGLE_EMBEDDING_MODEL` | Modelo de embeddings do Gemini (obrigatória; o `.env.example` já vem com `models/embedding-001`) |
+| `GOOGLE_LLM_MODEL` | Modelo de LLM do Gemini (obrigatória; o `.env.example` já vem com `gemini-2.5-flash-lite`) |
 | `DATABASE_URL` | String de conexão do Postgres, ex.: `postgresql+psycopg://postgres:postgres@localhost:5432/rag` |
 | `PG_VECTOR_COLLECTION_NAME` | Nome base da coleção no pgVector, ex.: `pdf_documents` |
 | `PDF_PATH` | Caminho do PDF a ser ingerido, ex.: `document.pdf` |
